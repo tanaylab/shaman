@@ -426,11 +426,8 @@ shaman_score_hic_track <- function(track_db, work_dir, score_track_nm, obs_track
     # split all chromosomes to rectangles of size near_cis*near_cis
     band <- c(-max(gintervals.all()$end), 0)
     near_cis_intervals <- gintervals.force_range(plyr::ddply(gintervals.all(), c("chrom"), function(x) {
-        data.frame(
-            chrom = rep(x$chrom[1], nrow(x)),
-            start = seq(0, floor(x$end / near_cis) * near_cis, by = near_cis),
-            end = seq(near_cis, ceiling(x$end / near_cis) * near_cis, by = near_cis)
-        )
+        start <- seq(0, x$end - 1, by = near_cis)
+        data.frame(chrom = x$chrom[1], start = start, end = start + near_cis)
     }))
     g <- expand.grid(1:nrow(near_cis_intervals), 1:nrow(near_cis_intervals))
     g <- g[near_cis_intervals$chrom[g$Var1] == near_cis_intervals$chrom[g$Var2], ]

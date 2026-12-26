@@ -1,5 +1,7 @@
 # shaman (development version)
 
+* `shaman_score_hic_track()` no longer fails when the length of a chromosome is an exact multiple of `near_cis`.
+
 # shaman 2.1.1
 
 * Fixed a compiler warning from GCC 16 (`-Wstringop-overflow`).
