@@ -23,8 +23,8 @@ jobs:
           - {os: macos-latest,   r: 'release'}
           - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
           - {os: ubuntu-latest,   r: 'release'}
-          # Bioconductor's BiocParallel for this R (needed by Gviz) does not compile on Ubuntu 26.04
-          - {os: ubuntu-24.04,    r: 'oldrel-1'}
+          # BiocParallel 1.44 (Bioconductor for R 4.5, needed by Gviz) does not compile with BH 1.93
+          - {os: ubuntu-latest,   r: 'oldrel-1', extra: 'cran::BH@1.87.0-1'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -45,7 +45,7 @@ jobs:
       # misha from CRAN, Gviz (Suggests) from Bioconductor
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: any::rcmdcheck, ${{ matrix.config.extra }}
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
