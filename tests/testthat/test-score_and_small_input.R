@@ -73,3 +73,18 @@ test_that("the score step stops after 3 rounds and names the matrices that got n
     expect_equal(as.vector(table(read_calls())), rep(3, 6))
     expect_false(gtrack.exists("hic_score_test"))
 })
+
+test_that("a chromosome whose length is a multiple of near_cis is scored", {
+    db <- make_track(tempfile(), c(chr1 = 4e6), c(chr1 = 4000))
+    make_track(db, c(chr1 = 4e6), c(chr1 = 4000), "hic_exp")
+    old_opts <- options(shaman.mc_support = 1, shaman.sge_support = 0)
+    on.exit(options(old_opts))
+    work_dir <- tempfile()
+    dir.create(work_dir)
+    on.exit(unlink(work_dir, recursive = TRUE), add = TRUE)
+    shaman_score_hic_track(db, work_dir, "hic_score_multiple", "hic_obs", "hic_exp", near_cis = 2e6, max_jobs = 2)
+    gdb.reload()
+    # every contact of the last matrix has a score
+    last <- gintervals.2d(1, 2e6, 4e6, 1, 2e6, 4e6)
+    expect_equal(nrow(gextract("hic_score_multiple", last)), nrow(gextract("hic_obs", last)))
+})
