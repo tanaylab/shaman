@@ -1,6 +1,6 @@
 #' @keywords internal
 #' @import misha
-#' @useDynLib shaman
+#' @useDynLib shaman, .registration = TRUE
 #' @importFrom Rcpp sourceCpp
 #' @importFrom graphics abline image par
 #' @importFrom grDevices colorRampPalette dev.off png rgb
