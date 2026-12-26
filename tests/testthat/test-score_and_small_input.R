@@ -67,7 +67,8 @@ test_that("the score step stops after 3 rounds and names the matrices that got n
     on.exit(unlink(work_dir, recursive = TRUE), add = TRUE)
     expect_error(
         shaman_score_hic_track(db, work_dir, "hic_score_test", "hic_obs", "hic_exp", near_cis = 2e6, max_jobs = 2),
-        "6 matrices have no score after 3 rounds: chr1:0-2000000 x 0-2000000, "
+        # misha 5.25.0 cuts the diagonal matrices one base shorter
+        "6 matrices have no score after 3 rounds: chr1:0-(2000000 x 0|1999999 x 1)-2000000, "
     )
     expect_equal(as.vector(table(read_calls())), rep(3, 6))
     expect_false(gtrack.exists("hic_score_test"))
