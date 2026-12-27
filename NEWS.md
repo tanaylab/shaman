@@ -1,4 +1,4 @@
-# shaman (development version)
+# shaman 2.1.2
 
 * `shaman_score_hic_track()` no longer fails when the length of a chromosome is an exact multiple of `near_cis`.
 

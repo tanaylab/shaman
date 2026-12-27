@@ -1,11 +1,13 @@
 ## R CMD check results
 
-0 errors | 0 warnings | 2 notes
+0 errors | 0 warnings | 1 note
 
-* Days since last update: this update fixes the warning CRAN asked to correct before 2026-11-06.
 * installed size is about 5Mb: debug information of the compiled code.
 
 ## This update
 
-Fixes the g++ 16 `-Wstringop-overflow` warning in src/ContactShuffler.cpp. With g++ 16.2.0 and
-16.2.1 and CRAN's flags, the package now compiles without warnings.
+* One test compared coordinates that the next misha release (5.25.0, to be submitted after this
+  update) computes differently. It now accepts both, so shaman passes its checks with the current and
+  with the next misha.
+* Fixes an error in shaman_score_hic_track() for some chromosome lengths.
+* Fixes the "native routine registration" note of the two Fedora r-devel checks (forceSymbols = TRUE).

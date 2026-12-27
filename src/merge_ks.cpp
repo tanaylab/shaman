@@ -289,3 +289,9 @@ Rcpp::NumericMatrix shaman_knn_dist_cpp(Rcpp::NumericVector data_x, Rcpp::Numeri
         for (int j = 0; j < k; j++) out(i, j) = std::sqrt(d[i * k + j]);
     return out;
 }
+
+// CRAN asks for forceSymbols = TRUE; Rcpp calls this from R_init_shaman()
+// [[Rcpp::init]]
+void shaman_force_symbols(DllInfo* dll) {
+    R_forceSymbols(dll, TRUE);
+}
